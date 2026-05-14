@@ -3,7 +3,7 @@ pluginManagement {
         google {
             content {
                 includeGroupByRegex("com\\.android.*")
-                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("com\\.google\\.android.*")
                 includeGroupByRegex("androidx.*")
             }
         }
@@ -24,4 +24,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "Quotes Hilt Retrofit"
 include(":app")
- 
