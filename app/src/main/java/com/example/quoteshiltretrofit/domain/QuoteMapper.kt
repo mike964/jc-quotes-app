@@ -4,6 +4,7 @@ import com.example.quoteshiltretrofit.AppState
 import com.example.quoteshiltretrofit.network.models.NetworkQuote
 import javax.inject.Inject
 
+// Convert NetworkQuote to AppState.Quote
 class QuoteMapper @Inject constructor() {
 
     fun buildFrom(networkQuote:NetworkQuote): AppState.Quote {

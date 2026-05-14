@@ -1,5 +1,6 @@
 package com.example.quoteshiltretrofit
 
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
@@ -8,18 +9,29 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.quoteshiltretrofit.navigation.HeaderNavigation 
 
 @Composable
 fun MainScreen(
+//    lifecycleOwner: LifecycleOwner = LocalLifecycleOwner.current,
     viewModel: MainActivityViewModel = viewModel(),
     modifier: Modifier
 ) {
+    val lifecycleOwner: LifecycleOwner = LocalLifecycleOwner.current
     val appState by viewModel.appState.collectAsStateWithLifecycle()
 
-    viewModel.getQuoteOfTheDay()
+    PerformOnLifecycle(
+        lifecycleOwner = lifecycleOwner,
+        onStart = { viewModel.getQuoteOfTheDay() },
+        onResume = { /* Do something here */ }
+    )
+
+//    viewModel.getQuoteOfTheDay()
+
 
     Column(
         modifier = Modifier
