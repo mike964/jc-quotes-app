@@ -51,9 +51,13 @@ fun MainScreen(
                 TempContent(selectedPage.color)
             }
             "Daily quote" -> DailyQuoteScreen(
-                quote = appState.quoteOfTheDay,
+//                quote = appState.quoteOfTheDay,
+                networkOperation = appState.quoteOfTheDay,
                 onFavoriteClicked = {
                     // todo handle onClick
+                },
+                onRefresh = {
+                    viewModel.getQuoteOfTheDay()
                 }
             )
             "Favorites" -> {

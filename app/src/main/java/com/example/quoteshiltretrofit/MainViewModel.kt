@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.quoteshiltretrofit.AppState.Navigation.Page
+import com.example.quoteshiltretrofit.network.NetworkOperation
 import com.example.quoteshiltretrofit.network.QuoteRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
@@ -34,23 +35,13 @@ class MainActivityViewModel @Inject constructor(
 
     // Fetch data from the repository
     fun getQuoteOfTheDay() = viewModelScope.launch {
-        delay(2000)
-        try {
-            val quote = quoteRepository.getQuoteOfTheDay()
-            _appState.update {
-                return@update it.copy(
-                    quoteOfTheDay = AppState.Quote(
-                        displayText = quote?.displayText ?: "",
-                        author = quote?.author ?: "",
-                        isFavorite = quote?.isFavorite ?: false
-                    )
-                )
-            }
-            Log.d("MainActivityViewModel", "quote: $quote")
-            // quote: Quote(displayText=You play the hand you're dealt. I think the game's worthwhile.
-            //  , author=Christopher Reeve, isFavorite=false)
-        } catch (e: Exception) {
-            Log.e("MainActivityViewModel", "Error fetching quote of the day", e)
-        }
+        _appState.update { return@update it.copy(quoteOfTheDay = NetworkOperation.Loading()) }
+        _appState.update { return@update it.copy(quoteOfTheDay = quoteRepository.getQuoteOfTheDay()) }
+    }
+
+    fun fetchAllQuotes() = viewModelScope.launch {
+        _appState.update { return@update it.copy(allQuotes = NetworkOperation.Loading()) }
+        delay(2500)
+        _appState.update { return@update it.copy(allQuotes = quoteRepository.getAllQuotes()) }
     }
 }

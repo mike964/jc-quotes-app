@@ -2,6 +2,7 @@ package com.example.quoteshiltretrofit
 
 
 import androidx.compose.ui.graphics.Color
+import com.example.quoteshiltretrofit.network.NetworkOperation
 
 /**
  * Represents the overall state of the app. This data is the source of truth
@@ -9,7 +10,8 @@ import androidx.compose.ui.graphics.Color
  */
 data class AppState(
     val navigation: Navigation,
-    val quoteOfTheDay: Quote
+    val quoteOfTheDay: NetworkOperation<Quote> = NetworkOperation.Loading(),
+    val allQuotes: NetworkOperation<List<Quote>> = NetworkOperation.Loading()
 ) {
     data class Quote(
         val displayText: String,
@@ -35,11 +37,6 @@ data class AppState(
                 navigation = Navigation(
                     navItems = pages,
                     selectedPage = pages[1]
-                ),
-                quoteOfTheDay = Quote(
-                    displayText = "Nothing good ever comes of violence.",
-                    author = "Martin Luther",
-                    isFavorite = true
                 )
             )
         }
