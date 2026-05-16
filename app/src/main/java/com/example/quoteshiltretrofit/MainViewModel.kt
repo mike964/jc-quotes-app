@@ -39,9 +39,9 @@ class MainActivityViewModel @Inject constructor(
         _appState.update { return@update it.copy(quoteOfTheDay = quoteRepository.getQuoteOfTheDay()) }
     }
 
-    fun fetchAllQuotes() = viewModelScope.launch {
+    fun getAllQuotes() = viewModelScope.launch {
         _appState.update { return@update it.copy(allQuotes = NetworkOperation.Loading()) }
-        delay(2500)
+        delay(2000)
         _appState.update { return@update it.copy(allQuotes = quoteRepository.getAllQuotes()) }
     }
 }

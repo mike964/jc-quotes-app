@@ -1,18 +1,31 @@
 package com.example.quoteshiltretrofit
 
+import android.widget.Button
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 import com.example.quoteshiltretrofit.network.NetworkOperation
+import com.example.quoteshiltretrofit.network.QuoteRepository
 
 @Composable
 fun AllQuotesScreen(
     allQuotesOperation: NetworkOperation<List<AppState.Quote>>,
-    onFavoriteClicked: (AppState.Quote) -> Unit
+    onFavoriteClicked: (AppState.Quote) -> Unit,
+    viewModel : MainActivityViewModel
 ) {
+    Button(
+        onClick = {
+             viewModel.getAllQuotes()
+        }
+    ){
+        Text("Refresh")
+    }
+
     allQuotesOperation.onLoading {
         LoadingIndicator()
     }.onSuccess {
@@ -21,6 +34,7 @@ fun AllQuotesScreen(
         // todo
     }
 }
+
 
 @Composable
 private fun AllQuotesDisplay(

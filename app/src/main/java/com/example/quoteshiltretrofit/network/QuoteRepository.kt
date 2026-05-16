@@ -1,7 +1,6 @@
 package com.example.quoteshiltretrofit.network
 
 import com.example.quoteshiltretrofit.AppState
-import com.example.quoteshiltretrofit.network.models.NetworkQuote
 import com.example.quoteshiltretrofit.domain.QuoteMapper
 import javax.inject.Inject
 

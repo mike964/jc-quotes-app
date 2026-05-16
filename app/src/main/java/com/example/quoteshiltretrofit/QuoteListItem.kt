@@ -20,6 +20,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quoteshiltretrofit.ui.theme.DarkPurple
+import com.example.quoteshiltretrofit.ui.theme.Pink
+import com.example.quoteshiltretrofit.ui.theme.Purple
 
 @Composable
 fun QuoteListItem(
@@ -39,7 +41,7 @@ fun QuoteListItem(
         )
         Row(
             modifier = Modifier
-//                .background(color = Purple)
+                .background(color = Pink)
                 .padding(top = 4.dp, bottom = 4.dp, start = 8.dp, end = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {

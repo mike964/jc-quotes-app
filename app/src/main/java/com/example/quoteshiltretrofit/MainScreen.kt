@@ -26,7 +26,10 @@ fun MainScreen(
 
     PerformOnLifecycle(
         lifecycleOwner = lifecycleOwner,
-        onStart = { viewModel.getQuoteOfTheDay() },
+        onStart = {
+            viewModel.getQuoteOfTheDay()
+            viewModel.getAllQuotes()
+ },
         onResume = { /* Do something here */ }
     )
 
@@ -48,17 +51,20 @@ fun MainScreen(
         val selectedPage = appState.navigation.selectedPage
         when (selectedPage.title) {
             "All quotes" -> {
-                TempContent(selectedPage.color)
+                AllQuotesScreen(
+                    allQuotesOperation = appState.allQuotes,
+                    onFavoriteClicked = {
+                        // todo handle onClick
+                    },
+                    viewModel = viewModel
+                )
             }
             "Daily quote" -> DailyQuoteScreen(
-//                quote = appState.quoteOfTheDay,
                 networkOperation = appState.quoteOfTheDay,
                 onFavoriteClicked = {
                     // todo handle onClick
                 },
-                onRefresh = {
-                    viewModel.getQuoteOfTheDay()
-                }
+                onRefresh = { viewModel.getQuoteOfTheDay() }
             )
             "Favorites" -> {
                 TempContent(selectedPage.color)
