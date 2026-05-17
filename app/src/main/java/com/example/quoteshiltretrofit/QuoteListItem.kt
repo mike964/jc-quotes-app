@@ -15,21 +15,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quoteshiltretrofit.ui.theme.DarkPurple
 import com.example.quoteshiltretrofit.ui.theme.Pink
-import com.example.quoteshiltretrofit.ui.theme.Purple
 
 @Composable
 fun QuoteListItem(
     quote: AppState.Quote,
-    onFavoriteClicked: () -> Unit
+    onFavoriteClicked: () -> Unit,
+    modifier: Modifier
 ) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .background(color = DarkPurple, shape = MaterialTheme.shapes.large)
             .clip(MaterialTheme.shapes.large)
     ) {
@@ -73,14 +72,16 @@ private fun SingleQuoteListItemPreview() {
         isFavorite = false
     )
     Column {
-        QuoteListItem(
+      QuoteListItem(
             quote = quote,
-            onFavoriteClicked = { }
+            onFavoriteClicked = { },
+            modifier = Modifier.padding(16.dp)
         )
         Spacer(modifier = Modifier.height(8.dp))
-       QuoteListItem(
+        QuoteListItem(
             quote = quote.copy(isFavorite = true),
-            onFavoriteClicked = { }
+            onFavoriteClicked = { },
+            modifier = Modifier.padding(16.dp)
         )
     }
 }

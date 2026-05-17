@@ -1,30 +1,41 @@
 package com.example.quoteshiltretrofit
 
-import android.widget.Button
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.quoteshiltretrofit.network.NetworkOperation
-import com.example.quoteshiltretrofit.network.QuoteRepository
 
 @Composable
 fun AllQuotesScreen(
     allQuotesOperation: NetworkOperation<List<AppState.Quote>>,
     onFavoriteClicked: (AppState.Quote) -> Unit,
-    viewModel : MainActivityViewModel
+    viewModel: MainActivityViewModel,
 ) {
-    Button(
-        onClick = {
-             viewModel.getAllQuotes()
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.Center
+    ) {
+        Button(
+            onClick = { viewModel.getAllQuotes() }
+        ) {
+            Text("Refresh")
         }
-    ){
-        Text("Refresh")
     }
+
 
     allQuotesOperation.onLoading {
         LoadingIndicator()
@@ -36,19 +47,40 @@ fun AllQuotesScreen(
 }
 
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun AllQuotesDisplay(
     quotes: List<AppState.Quote>,
-    onFavoriteClicked: (AppState.Quote) -> Unit
+    onFavoriteClicked: (AppState.Quote) -> Unit,
 ) {
+    var currentSortOrder by remember { mutableStateOf<SortOrder>(SortOrder.Shortest) }
+    val sortedQuotes by remember {
+        derivedStateOf {
+            when (currentSortOrder) {
+                SortOrder.Author -> quotes.sortedBy { it.author }
+                SortOrder.Longest -> quotes.sortedByDescending { it.displayText.length }
+                SortOrder.Shortest -> quotes.sortedBy { it.displayText.length }
+            }
+        }
+    }
+
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(16.dp),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 48.dp)
     ) {
-        items(items = quotes, key = { it.hashCode() }) {
-             QuoteListItem(
+        item {
+            SortComponent(
+                sortOrder = currentSortOrder,
+                onNext = { currentSortOrder = currentSortOrder.getNext() },
+                onPrevious = { currentSortOrder = currentSortOrder.getPrevious() }
+            )
+        }
+
+        items(items = sortedQuotes, key = { it.hashCode() }) {
+            QuoteListItem(
                 quote = it,
-                onFavoriteClicked = { onFavoriteClicked(it) }
+                onFavoriteClicked = { onFavoriteClicked(it) },
+                modifier = Modifier.animateItem()
             )
         }
     }
