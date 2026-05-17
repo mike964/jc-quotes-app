@@ -4,6 +4,7 @@ package com.example.quoteshiltretrofit
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -36,42 +37,47 @@ fun MainScreen(
 //    viewModel.getQuoteOfTheDay()
 
 
-    Column(
+    Surface(
         modifier = Modifier
             .fillMaxSize()
             .background(color = MaterialTheme.colorScheme.background)
     ) {
+        Column(
+//            modifier = Modifier.fillMaxSize()
+        ) {
+            HeaderNavigation(
+                navigation = appState.navigation,
+                onClick = { viewModel.selectPage(it) }
+            )
 
-        HeaderNavigation(
-            navigation = appState.navigation,
-            onClick = { viewModel.selectPage(it) }
-        )
-
-        // Page content
-        val selectedPage = appState.navigation.selectedPage
-        when (selectedPage.title) {
-            "All quotes" -> {
-                AllQuotesScreen(
-                    allQuotesOperation = appState.allQuotes,
+            // Page content
+            val selectedPage = appState.navigation.selectedPage
+            when (selectedPage.title) {
+                "All quotes" -> {
+                    AllQuotesScreen(
+                        allQuotesOperation = appState.allQuotes,
+                        onFavoriteClicked = {
+                            // todo handle onClick
+                        },
+                        viewModel = viewModel
+                    )
+                }
+                "Daily quote" -> DailyQuoteScreen(
+                    networkOperation = appState.quoteOfTheDay,
                     onFavoriteClicked = {
                         // todo handle onClick
                     },
-                    viewModel = viewModel
+                    onRefresh = { viewModel.getQuoteOfTheDay() }
                 )
-            }
-            "Daily quote" -> DailyQuoteScreen(
-                networkOperation = appState.quoteOfTheDay,
-                onFavoriteClicked = {
-                    // todo handle onClick
-                },
-                onRefresh = { viewModel.getQuoteOfTheDay() }
-            )
-            "Favorites" -> {
-                TempContent(selectedPage.color)
-                TempContent(selectedPage.color)
-                TempContent(selectedPage.color)
+                "Favorites" -> {
+                    TempContent(selectedPage.color)
+                    TempContent(selectedPage.color)
+                    TempContent(selectedPage.color)
+                }
             }
         }
+
+
     }
 }
 

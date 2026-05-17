@@ -18,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.quoteshiltretrofit.network.NetworkOperation
+import kotlinx.coroutines.Job
 
 @Composable
 fun AllQuotesScreen(
@@ -25,22 +26,11 @@ fun AllQuotesScreen(
     onFavoriteClicked: (AppState.Quote) -> Unit,
     viewModel: MainActivityViewModel,
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.Center
-    ) {
-        Button(
-            onClick = { viewModel.getAllQuotes() }
-        ) {
-            Text("Refresh")
-        }
-    }
-
 
     allQuotesOperation.onLoading {
         LoadingIndicator()
     }.onSuccess {
-        AllQuotesDisplay(quotes = it, onFavoriteClicked = onFavoriteClicked)
+        AllQuotesDisplay(quotes = it, onFavoriteClicked = onFavoriteClicked , onRefresh = {  viewModel.getAllQuotes() })
     }.onFailure {
         // todo
     }
@@ -52,6 +42,7 @@ fun AllQuotesScreen(
 private fun AllQuotesDisplay(
     quotes: List<AppState.Quote>,
     onFavoriteClicked: (AppState.Quote) -> Unit,
+    onRefresh: () -> Job,
 ) {
     var currentSortOrder by remember { mutableStateOf<SortOrder>(SortOrder.Shortest) }
     val sortedQuotes by remember {
@@ -64,9 +55,20 @@ private fun AllQuotesDisplay(
         }
     }
 
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.Center
+    ) {
+        Button(
+            onClick = { onRefresh  }
+        ) {
+            Text("Refresh")
+        }
+    }
+
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(16.dp),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 48.dp)
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
     ) {
         item {
             SortComponent(

@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.quoteshiltretrofit.ui.theme.DarkPurple
 import com.example.quoteshiltretrofit.ui.theme.Pink
+import kotlin.random.Random
 
 @Composable
 fun QuoteListItem(
@@ -29,7 +30,7 @@ fun QuoteListItem(
 ) {
     Column(
         modifier = modifier
-            .background(color = DarkPurple, shape = MaterialTheme.shapes.large)
+            .background(color = MaterialTheme.colorScheme.secondary, shape = MaterialTheme.shapes.large)
             .clip(MaterialTheme.shapes.large)
     ) {
         Text(
@@ -40,7 +41,7 @@ fun QuoteListItem(
         )
         Row(
             modifier = Modifier
-                .background(color = Pink)
+                .background(generateRandomColor())
                 .padding(top = 4.dp, bottom = 4.dp, start = 8.dp, end = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -84,4 +85,13 @@ private fun SingleQuoteListItemPreview() {
             modifier = Modifier.padding(16.dp)
         )
     }
+}
+
+fun generateRandomColor(): Color {
+    return Color(
+        red = Random.nextInt(256),
+        green = Random.nextInt(256),
+        blue = Random.nextInt(256),
+        alpha = 255 // Optional: Fully opaque
+    )
 }
